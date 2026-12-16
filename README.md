@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DigiStallion website
 
-## Getting Started
+Coded website for [digistallion.uk](https://digistallion.uk): a UK ecommerce growth and digital marketing agency.
+Built from the DigiStallion Website Development Brief and the Initial Assignment (design Direction A, "Operator").
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, React 19, TypeScript), exported as a **static site**
+- **Tailwind CSS 4** for styling, design tokens in `src/app/globals.css`
+- Self-hosted fonts (Manrope, Inter, JetBrains Mono) via `next/font`
+- No database and no Node.js server needed: Hostinger serves plain HTML, CSS and JS
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build and deploy to Hostinger
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build                # writes the finished site to out/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Upload everything inside `out/` (including the hidden `.htaccess`) to the domain's `public_html`
+in Hostinger File Manager or by FTP. Always deploy to the staging site first.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| What | File |
+| --- | --- |
+| Site settings, menu, company details | `src/content/site.ts` |
+| The six service verticals | `src/content/services.ts` |
+| Solution pages (customer problems) | `src/content/solutions.ts` |
+| Projects / Managed Services / Dedicated Resources | `src/content/models.ts` |
+| Home page | `src/app/page.tsx` |
+| Header, footer, cookie banner | `src/components/` |
+| Colours and fonts | `src/app/globals.css` |
+| Sitemap (add each new page) | `src/app/sitemap.ts` |
+| Server rules, redirects, caching | `public/.htaccess` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To hide a service everywhere until it is ready to sell, set `ready: false` in `services.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Staging and SEO
 
-## Deploy on Vercel
+`NEXT_PUBLIC_SITE_ENV=staging` (the default) adds `noindex` to every page and blocks crawlers in `robots.txt`.
+Set it to `production` only after go-live approval.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tracking and cookies
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Google Tag Manager loads **only after** a visitor accepts analytics or marketing cookies, and Google
+Consent Mode v2 signals are sent with every choice. Set `NEXT_PUBLIC_GTM_ID` in `.env.local`.
+Conversion events can be pushed with `trackEvent()` from `src/components/CookieConsent.tsx`.
+
+## Status
+
+- [x] Home page (all 10 sections from the brief)
+- [ ] Inner pages: Services, Solutions, How We Work, About, Contact, Free Audit, Book a Consultation, legal pages
+- [ ] Official logo (a text wordmark is used until the logo files are shared)
+- [ ] Company details in `site.ts` (name, number, VAT, address, email, phone)
+- [ ] Enquiry form to GoHighLevel, booking calendar, Turnstile spam protection
+- [ ] GA4 / GTM IDs and Search Console
+
+## Content rules (from the brief)
+
+British English. No invented testimonials, client logos, case studies, statistics or partner badges.
+No prices until approved.

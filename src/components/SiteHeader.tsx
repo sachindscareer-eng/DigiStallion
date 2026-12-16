@@ -1,0 +1,112 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { mainNav } from "@/content/site";
+import { Icon } from "./Icon";
+import { Logo } from "./Logo";
+import { Container } from "./ui";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  // The menu belongs to the page it was opened on, so it closes by itself after navigating.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
+    setOpenOn(() => ((typeof v === "function" ? v(open) : v) ? pathname : null));
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+      <Container className="flex h-[72px] items-center justify-between gap-6">
+        <Logo />
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {mainNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors hover:bg-navy/5 ${
+                    isActive(item.href) ? "text-navy" : "text-ink/75"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link href="/book-a-consultation/" className="text-[0.95rem] font-semibold text-navy hover:underline">
+            Book a consultation
+          </Link>
+          <Link
+            href="/free-audit/"
+            className="inline-flex min-h-11 items-center rounded-full bg-orange px-5 text-[0.95rem] font-semibold text-navy hover:bg-orange-600"
+          >
+            Free audit
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name={open ? "close" : "menu"} />
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        </button>
+      </Container>
+
+      {open && (
+        <div id="mobile-menu" className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-paper lg:hidden">
+          <Container className="py-6">
+            <nav aria-label="Mobile">
+              <ul className="divide-y divide-rule border-y border-rule">
+                {mainNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="flex items-center justify-between py-4 font-[family-name:var(--font-display)] text-xl font-bold text-navy"
+                    >
+                      {item.label}
+                      <Icon name="arrow" className="h-5 w-5 text-slate" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-8 grid gap-3">
+              <Link
+                href="/free-audit/"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-orange font-semibold text-navy"
+              >
+                Request a free audit
+              </Link>
+              <Link
+                href="/book-a-consultation/"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-navy/20 bg-white font-semibold text-navy"
+              >
+                Book a consultation
+              </Link>
+            </div>
+          </Container>
+        </div>
+      )}
+    </header>
+  );
+}

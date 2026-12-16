@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* DigiStallion design tokens — Direction A "Operator" (assignment doc, part 2).
+   Orange is kept for calls to action only; navy text sits on it for AA contrast. */
+@theme {
+  --color-navy: #0b2545;
+  --color-navy-800: #13315c;
+  --color-navy-700: #1d3f6e;
+  --color-paper: #f7f5f0;
+  --color-sand: #efece4;
+  --color-rule: #e3e1da;
+  --color-slate: #56606d;
+  --color-ink: #1b2430;
+  --color-orange: #ff6a13;
+  --color-orange-600: #f25c00;
+  --color-teal: #2a9d8f;
+  --color-teal-700: #1f7a6f;
+  --color-ts-navy: #003057;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-navy);
+  }
+  summary::-webkit-details-marker { display: none; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* A faint grid behind the hero and the ecosystem diagram: one subtle texture, no gradients. */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgb(11 37 69 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 37 69 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
+
+.prose-ds { color: var(--color-ink); }
+.prose-ds p + p { margin-top: 1rem; }
+.prose-ds h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
+.prose-ds h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+.prose-ds ul { list-style: disc; padding-left: 1.25rem; margin: 0.75rem 0; }
+.prose-ds li + li { margin-top: 0.35rem; }
+.prose-ds a { color: var(--color-teal-700); text-decoration: underline; text-underline-offset: 3px; }
