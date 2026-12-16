@@ -34,11 +34,13 @@ export const isStaging = site.env !== "production";
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
-// Case Studies and Resources stay out of the menu until there is genuine, approved content.
+// Main menu, in the order from the brief (section 7).
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/services/" },
   { label: "Solutions", href: "/solutions/" },
   { label: "How We Work", href: "/how-we-work/" },
+  { label: "Case Studies", href: "/case-studies/" },
+  { label: "Resources", href: "/resources/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];

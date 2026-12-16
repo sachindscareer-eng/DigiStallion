@@ -39,6 +39,8 @@ export function SiteFooter() {
             title="Company"
             links={[
               { label: "How We Work", href: "/how-we-work/" },
+              { label: "Case Studies", href: "/case-studies/" },
+              { label: "Resources", href: "/resources/" },
               { label: "About", href: "/about/" },
               { label: "Contact", href: "/contact/" },
               { label: "Request a Free Audit", href: "/free-audit/" },

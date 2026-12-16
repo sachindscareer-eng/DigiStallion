@@ -30,14 +30,14 @@ export function SiteHeader() {
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-0.5">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors hover:bg-navy/5 ${
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors hover:bg-navy/5 ${
                     isActive(item.href) ? "text-navy" : "text-ink/75"
                   }`}
                 >
@@ -48,8 +48,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/book-a-consultation/" className="text-[0.95rem] font-semibold text-navy hover:underline">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex">
+          <Link href="/book-a-consultation/" className="whitespace-nowrap text-[0.95rem] font-semibold text-navy hover:underline">
             Book a consultation
           </Link>
           <Link
@@ -62,7 +62,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -73,7 +73,7 @@ export function SiteHeader() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-paper lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-paper xl:hidden">
           <Container className="py-6">
             <nav aria-label="Mobile">
               <ul className="divide-y divide-rule border-y border-rule">
