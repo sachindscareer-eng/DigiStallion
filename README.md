@@ -21,11 +21,13 @@ npm run dev                  # http://localhost:3000
 ## Build and deploy to Hostinger
 
 ```bash
-npm run build                # writes the finished site to out/
+npm run deploy
 ```
 
-Upload everything inside `out/` (including the hidden `.htaccess`) to the domain's `public_html`
-in Hostinger File Manager or by FTP. Always deploy to the staging site first.
+This builds the site and force-pushes the static files from `out/` to the **`deploy`** branch on GitHub.
+Hostinger is connected to that branch (hPanel > Advanced > Git, install path empty = `public_html`),
+so press **Deploy** there (or use the auto-deploy webhook) to put the new version live.
+Never edit files in `public_html` by hand: the next deploy overwrites them.
 
 ## Where things live
 
